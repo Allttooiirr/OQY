@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OQY — Education Ecosystem</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --bg:#080b14;
+  --panel:#111827;
+  --text:#f5f7ff;
+  --muted:#929bb0;
+  --accent:#8275ff;
+  --line:rgba(255,255,255,.09);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Inter,sans-serif}
+a{color:inherit;text-decoration:none}
+nav{height:76px;padding:0 8%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(8,11,20,.92);backdrop-filter:blur(15px);z-index:10}
+.logo{font-size:27px;font-weight:900;letter-spacing:-2px}
+.logo span{color:var(--accent)}
+.links{display:flex;gap:30px;color:var(--muted);font-size:13px}
+.links a:hover{color:white}
+.btn{background:var(--accent);padding:13px 21px;border-radius:9px;font-size:13px;font-weight:700;color:white;border:0;cursor:pointer}
+section{padding:100px 8%}
+.hero{min-height:650px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:50px}
+.tag{display:inline-block;border:1px solid #39345f;color:#aaa1ff;padding:9px 14px;border-radius:30px;font-size:11px;margin-bottom:27px}
+h1{font-size:clamp(45px,6vw,76px);line-height:1.04;letter-spacing:-4px;margin-bottom:25px}
+h1 span{color:var(--accent)}
+.desc{color:var(--muted);line-height:1.8;font-size:16px;max-width:520px}
+.actions{display:flex;gap:13px;margin-top:32px;flex-wrap:wrap}
+.secondary{border:1px solid var(--line);padding:13px 21px;border-radius:9px;font-size:13px}
+.visual{background:linear-gradient(145deg,#171c35,#111321);border:1px solid var(--line);padding:25px;border-radius:22px;box-shadow:0 30px 100px #6355ff15}
+.dashhead{display:flex;justify-content:space-between;margin-bottom:25px;font-size:13px}
+.dashgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dashcard{background:#ffffff08;border:1px solid var(--line);padding:20px;border-radius:13px}
+.dashcard small{color:var(--muted);font-size:11px}
+.dashcard h3{font-size:23px;margin-top:13px}
+.dashcard p{color:#a69cff;font-size:11px;margin-top:8px}
+.dashwide{grid-column:span 2;background:#8275ff15;padding:20px;border-radius:13px;border:1px solid #8275ff35}
+.dashwide p{color:var(--muted);font-size:12px;margin-top:10px}
+.eyebrow{color:var(--accent);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:2px;margin-bottom:16px}
+h2{font-size:clamp(32px,4vw,48px);letter-spacing:-2px;margin-bottom:20px}
+.center{text-align:center}
+.center .desc{margin:auto}
+.problem{background:#0d111e}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:45px}
+.card{background:var(--panel);border:1px solid var(--line);padding:28px;border-radius:17px}
+.icon{font-size:27px;margin-bottom:22px}
+.card h3{font-size:18px;margin-bottom:12px}
+.card p{font-size:13px;line-height:1.8;color:var(--muted)}
+.modules{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:45px}
+.module{background:linear-gradient(130deg,#171c30,#101522);border:1px solid var(--line);padding:28px;border-radius:16px}
+.module span{font-size:24px}
+.module h3{margin:17px 0 9px}
+.module p{font-size:13px;line-height:1.7;color:var(--muted)}
+.grant{background:linear-gradient(120deg,#17152d,#101827);border:1px solid #7668e955;border-radius:23px;padding:50px;display:flex;justify-content:space-between;align-items:center;gap:30px;margin-top:45px}
+.grant h3{font-size:29px;margin-bottom:12px}
+.grant p{color:var(--muted);font-size:14px;line-height:1.8;max-width:550px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-top:45px}
+.step{border-top:2px solid var(--accent);padding-top:20px}
+.step b{font-size:25px;color:var(--accent)}
+.step h3{font-size:15px;margin:14px 0 9px}
+.step p{font-size:12px;line-height:1.7;color:var(--muted)}
+.cta{text-align:center;background:radial-gradient(ellipse at center,#25204d,#080b14 70%)}
+footer{padding:30px 8%;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
+@media(max-width:800px){
+ nav{padding:0 5%}.links{display:none}
+ section{padding:75px 6%}
+ .hero{grid-template-columns:1fr;padding-top:65px}
+ .grid3{grid-template-columns:1fr}
+ .modules{grid-template-columns:1fr}
+ .steps{grid-template-columns:1fr 1fr}
+ .grant{flex-direction:column;align-items:flex-start;padding:30px}
+ h1{letter-spacing:-2px}
+}
+</style>
+</head>
+<body>
+<nav>
+ <a class="logo" href="#">OQY<span>.</span></a>
+ <div class="links">
+  <a href="#about">О платформе</a>
+  <a href="#modules">Возможности</a>
+  <a href="#ecosystem">Экосистема</a>
+  <a href="#roadmap">Развитие</a>
+ </div>
+ <a href="#contact" class="btn">Партнёрство ↗</a>
+</nav>
+
+<section class="hero">
+ <div>
+  <div class="tag">THE FUTURE OF EDUCATION · KAZAKHSTAN</div>
+  <h1>Образование.<br>Без <span>границ.</span></h1>
+  <p class="desc">OQY — цифровая образовательная экосистема, объединяющая учеников, образовательные центры, университеты и возможности для развития в едином пространстве.</p>
+  <div class="actions">
+   <a class="btn" href="#about">Исследовать OQY ↗</a>
+   <a class="secondary" href="#modules">Наши возможности</a>
+  </div>
+ </div>
+ <div class="visual">
+  <div class="dashhead"><b>OQY / Dashboard</b><span>● Demo interface</span></div>
+  <div class="dashgrid">
+   <div class="dashcard"><small>Образование</small><h3>Learn</h3><p>Учись и развивайся ↗</p></div>
+   <div class="dashcard"><small>Поступление</small><h3>Future</h3><p>Строй свою траекторию ↗</p></div>
+   <div class="dashcard"><small>Возможности</small><h3>Explore</h3><p>Открывай новые горизонты ↗</p></div>
+   <div class="dashcard"><small>Сообщество</small><h3>Connect</h3><p>Находи единомышленников ↗</p></div>
+   <div class="dashwide"><b>One ecosystem. More opportunities.</b><p>Единое пространство для образовательного будущего.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="problem" id="about">
+ <div class="center">
+  <div class="eyebrow">THE PROBLEM</div>
+  <h2>Образование разделено.<br>Возможности — тоже.</h2>
+  <p class="desc">Сегодня образовательные возможности находятся на разных площадках. Ученикам приходится самостоятельно искать информацию, сравнивать предложения и выстраивать собственный путь.</p>
+ </div>
+ <div class="grid3">
+  <div class="card"><div class="icon">◈</div><h3>Разрозненная информация</h3><p>Образовательные ресурсы, университеты и программы находятся в разных источниках.</p></div>
+  <div class="card"><div class="icon">⌘</div><h3>Сложный выбор</h3><p>Ученикам непросто определить подходящее направление обучения и развития.</p></div>
+  <div class="card"><div class="icon">◎</div><h3>Нет единой среды</h3><p>Участникам образовательного рынка не хватает общей цифровой инфраструктуры.</p></div>
+ </div>
+</section>
+
+<section id="modules">
+ <div class="eyebrow">THE SOLUTION</div>
+ <h2>Всё образование.<br>В одной экосистеме.</h2>
+ <p class="desc">OQY объединяет ключевые элементы образовательного пути в единую цифровую платформу.</p>
+ <div class="modules">
+  <div class="module"><span>🎓</span><h3>Universities</h3><p>Каталог университетов, образовательных программ, требований и возможностей поступления.</p></div>
+  <div class="module"><span>📚</span><h3>Education Centers</h3><p>Площадка для образовательных центров, их программ, услуг и взаимодействия с учениками.</p></div>
+  <div class="module"><span>🧭</span><h3>Career Guidance</h3><p>Профориентация, направления развития и инструменты выбора будущей профессии.</p></div>
+  <div class="module"><span>🌐</span><h3>Student Community</h3><p>Образовательное сообщество, обмен опытом и доступ к новым возможностям.</p></div>
+ </div>
+</section>
+
+<section id="ecosystem" class="problem">
+ <div class="eyebrow">OUR FIRST PRODUCT</div>
+ <h2>Начинаем с GrantPath.</h2>
+ <div class="grant">
+  <div>
+   <h3>GrantPath × OQY</h3>
+   <p>GrantPath — действующий самостоятельный проект в направлении поступления и поиска образовательных возможностей. В перспективе он станет частью экосистемы OQY и будет развиваться как специализированный модуль.</p>
+  </div>
+  <a class="btn" href="#roadmap">Стратегия развития ↗</a>
+ </div>
+</section>
+
+<section id="roadmap">
+ <div class="center">
+  <div class="eyebrow">OUR ROADMAP</div>
+  <h2>От продукта к экосистеме.</h2>
+  <p class="desc">Поэтапное развитие с фокусом на реальные потребности образовательного рынка.</p>
+ </div>
+ <div class="steps">
+  <div class="step"><b>01</b><h3>Foundation</h3><p>Развитие GrantPath и формирование основы OQY.</p></div>
+  <div class="step"><b>02</b><h3>Launch</h3><p>Запуск основных модулей и первых партнёрств.</p></div>
+  <div class="step"><b>03</b><h3>Expansion</h3><p>Подключение образовательных центров и университетов.</p></div>
+  <div class="step"><b>04</b><h3>Ecosystem</h3><p>Масштабирование единой образовательной платформы.</p></div>
+ </div>
+</section>
+
+<section class="cta" id="contact">
+ <div class="eyebrow">LET'S BUILD THE FUTURE</div>
+ <h2>Создадим будущее<br>образования вместе.</h2>
+ <p class="desc">Мы открыты к стратегическим партнёрствам, инвестициям и сотрудничеству с участниками образовательного рынка.</p>
+ <div class="actions" style="justify-content:center">
+  <a class="btn" href="mailto:">Обсудить партнёрство ↗</a>
+ </div>
+</section>
+
+<footer><b>OQY.</b><span>Education ecosystem · Kazakhstan · 2026</span></footer>
+</body>
+</html>
