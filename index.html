@@ -301,6 +301,64 @@ function selectPlan(plan){
 }
 </script>
 
+  
+<section id="pricing" class="problem">
+ <div class="center">
+  <div class="eyebrow">OQY MEMBERSHIP</div>
+  <h2>Твоё образование.<br>Твои возможности.</h2>
+  <p class="desc">Выбери формат доступа к образовательной экосистеме OQY.</p>
+ </div>
+
+ <div class="grid3" style="grid-template-columns:repeat(2,minmax(0,1fr));max-width:850px;margin:45px auto 0">
+
+  <div class="card">
+   <div class="eyebrow">STARTER</div>
+   <h3 style="font-size:25px">Free</h3>
+   <h2 style="margin:20px 0">0 ₸</h2>
+   <p>Для тех, кто начинает свой образовательный путь.</p>
+   <div style="margin-top:25px;line-height:2.5;font-size:13px">
+    ✓ Каталог университетов<br>
+    ✓ Образовательные центры<br>
+    ✓ Базовая профориентация<br>
+    ✓ Основные возможности GrantPath
+   </div>
+   <button class="secondary" style="width:100%;margin-top:25px"
+   onclick="selectPlan('Free')">Остаться на Free</button>
+  </div>
+
+  <div class="card" style="border:1px solid #8275ff;background:linear-gradient(145deg,#211c46,#111827)">
+   <div class="eyebrow">RECOMMENDED</div>
+   <h3 style="font-size:25px">Premium ✦</h3>
+   <h2 style="margin:20px 0">2 990 ₸<small style="font-size:13px;color:#929bb0"> / мес.</small></h2>
+   <p>Максимум возможностей для развития и поступления.</p>
+   <div style="margin-top:25px;line-height:2.5;font-size:13px">
+    ✓ Всё из Free<br>
+    ✓ Расширенная профориентация<br>
+    ✓ Персональные рекомендации<br>
+    ✓ Расширенная аналитика<br>
+    ✓ Персональная траектория
+   </div>
+   <button class="btn" style="width:100%;margin-top:25px"
+   onclick="selectPlan('Premium')">Купить Premium ↗</button>
+  </div>
+
+ </div>
+
+ <div id="planMessage" class="center" style="margin-top:25px;color:#a69cff;font-size:14px"></div>
+</section>
+
+<script>
+function selectPlan(plan){
+ const message=document.getElementById('planMessage');
+
+ if(plan==='Free'){
+  message.innerHTML='Вы выбрали бесплатный тариф OQY Free.';
+ }else{
+  message.innerHTML='OQY Premium выбран! Подключение оплаты появится после запуска платёжной системы.';
+ }
+}
+</script>
+
  <div class="eyebrow">OQY FOR BUSINESS</div>
  <h2>Управляйте образованием<br>в одном пространстве.</h2>
  <p class="desc">Цифровой кабинет для образовательных центров: ученики, программы, заявки и аналитика.</p>
