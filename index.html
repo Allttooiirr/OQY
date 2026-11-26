@@ -86,10 +86,49 @@ footer{padding:30px 8%;border-top:1px solid var(--line);display:flex;justify-con
  <div class="links">
   <a href="#about">О платформе</a>
   <a href="#modules">Возможности</a>
+   <a href="#demo">Демо</a>
   <a href="#ecosystem">Экосистема</a>
+   <a href="#partnership">Партнёрство</a>
+<section id="business">
+ <div class="eyebrow">BUSINESS MODEL</div>
+ <h2>Экосистема с<br>несколькими источниками дохода.</h2>
+ <p class="desc">OQY строит устойчивую бизнес-модель вокруг взаимодействия участников образовательного рынка.</p>
+
+ <div class="grid3">
+  <div class="card">
+   <div class="icon">👤</div>
+   <h3>B2C — Students</h3>
+   <p>Дополнительные премиум-возможности для учеников: персональные инструменты, расширенная аналитика и образовательные сервисы.</p>
+  </div>
+  <div class="card">
+   <div class="icon">🏢</div>
+   <h3>B2B — Organizations</h3>
+   <p>Платные инструменты для образовательных центров: продвижение, управление профилями и привлечение учеников.</p>
+  </div>
+  <div class="card">
+   <div class="icon">🤝</div>
+   <h3>Partnerships</h3>
+   <p>Партнёрские программы с университетами, образовательными организациями и другими участниками рынка.</p>
+  </div>
+ </div>
+
+ <div class="grant" style="margin-top:25px">
+  <div>
+   <div class="eyebrow">LONG-TERM VISION</div>
+   <h3>One platform. Multiple revenue streams.</h3>
+   <p>По мере расширения экосистемы OQY сможет развивать новые коммерческие направления и увеличивать ценность платформы для партнёров.</p>
+  </div>
+  <div style="font-size:48px">↗</div>
+ </div>
+</section>
+
   <a href="#roadmap">Развитие</a>
  </div>
- <a href="#contact" class="btn">Партнёрство ↗</a>
+<div style="display:flex;gap:10px;align-items:center">
+ <button class="secondary" onclick="toggleLang()">RU / EN</button>
+ <button class="btn" onclick="presentationMode()">Презентация ↗</button>
+</div>
+  <a href="#business">Бизнес-модель</a>
 </nav>
 
 <section class="hero">
@@ -126,6 +165,56 @@ footer{padding:30px 8%;border-top:1px solid var(--line);display:flex;justify-con
   <div class="card"><div class="icon">◎</div><h3>Нет единой среды</h3><p>Участникам образовательного рынка не хватает общей цифровой инфраструктуры.</p></div>
  </div>
 </section>
+
+<section id="demo" style="background:#0b1020">
+ <div class="eyebrow">PRODUCT EXPERIENCE</div>
+ <h2>Посмотрите на OQY<br>изнутри.</h2>
+ <p class="desc">Единое пространство ученика для управления своим образовательным будущим.</p>
+
+ <div style="display:grid;grid-template-columns:210px 1fr;gap:18px;margin-top:40px">
+  <div class="card" style="padding:20px">
+   <div class="logo" style="margin-bottom:30px">OQY<span>.</span></div>
+   <div id="demoNav" style="display:grid;gap:10px">
+    <button class="btn" onclick="showDemo('home',this)">⌂ Главная</button>
+    <button class="secondary" onclick="showDemo('uni',this)">🎓 Университеты</button>
+    <button class="secondary" onclick="showDemo('career',this)">🧭 Профориентация</button>
+    <button class="secondary" onclick="showDemo('grant',this)">✦ Гранты</button>
+   </div>
+  </div>
+  <div class="card" style="min-height:340px">
+   <div id="demoContent">
+    <div class="eyebrow">STUDENT DASHBOARD</div>
+    <h2 style="font-size:30px;letter-spacing:-1px">Добро пожаловать в OQY!</h2>
+    <p class="desc">Твоё образовательное будущее начинается здесь.</p>
+    <div class="grid3" style="grid-template-columns:repeat(2,1fr);margin-top:30px">
+     <div class="dashcard"><small>Университеты</small><h3>Explore</h3><p>Найди свой вуз</p></div>
+     <div class="dashcard"><small>Возможности</small><h3>Discover</h3><p>Открой новые пути</p></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<script>
+function showDemo(type,btn){
+ const data={
+ home:['STUDENT DASHBOARD','Добро пожаловать в OQY!','Твоё образовательное будущее начинается здесь.'],
+ uni:['UNIVERSITY CATALOG','Университеты','Изучай университеты, программы обучения и требования к поступлению.'],
+ career:['CAREER GUIDANCE','Найди своё направление','Исследуй профессии, направления обучения и возможности развития.'],
+ grant:['GRANTPATH MODULE','Гранты и стипендии','Изучай доступные образовательные возможности и планируй поступление.']
+ };
+ const d=data[type];
+ document.getElementById('demoContent').innerHTML=
+ '<div class="eyebrow">'+d[0]+'</div>'+
+ '<h2 style="font-size:30px;letter-spacing:-1px;margin-top:20px">'+d[1]+'</h2>'+
+ '<p class="desc">'+d[2]+'</p>'+
+ '<div class="dashwide" style="margin-top:35px"><b>OQY / '+d[0]+'</b><p>Демонстрационный интерфейс будущего модуля экосистемы.</p></div>';
+ document.querySelectorAll('#demoNav button').forEach(x=>{
+  x.className='secondary';
+ });
+ btn.className='btn';
+}
+</script>
 
 <section id="modules">
  <div class="eyebrow">THE SOLUTION</div>
@@ -165,6 +254,31 @@ footer{padding:30px 8%;border-top:1px solid var(--line);display:flex;justify-con
  </div>
 </section>
 
+<section class="problem" id="partnership">
+ <div class="center">
+  <div class="eyebrow">STRATEGIC PARTNERSHIP</div>
+  <h2>Почему AiPlus?</h2>
+  <p class="desc">Мы рассматриваем AiPlus как потенциального стратегического партнёра в развитии цифровой образовательной экосистемы.</p>
+ </div>
+ <div class="grid3">
+  <div class="card">
+   <div class="icon">🚀</div>
+   <h3>Совместное развитие</h3>
+   <p>Сотрудничество в разработке и тестировании цифровых образовательных решений.</p>
+  </div>
+  <div class="card">
+   <div class="icon">🌍</div>
+   <h3>Масштабирование</h3>
+   <p>Возможность совместного выхода на новые аудитории и образовательные рынки.</p>
+  </div>
+  <div class="card">
+   <div class="icon">💡</div>
+   <h3>Инвестиции</h3>
+   <p>Обсуждение финансирования разработки, развития продукта и запуска новых модулей.</p>
+  </div>
+ </div>
+</section>
+
 <section class="cta" id="contact">
  <div class="eyebrow">LET'S BUILD THE FUTURE</div>
  <h2>Создадим будущее<br>образования вместе.</h2>
@@ -175,5 +289,49 @@ footer{padding:30px 8%;border-top:1px solid var(--line);display:flex;justify-con
 </section>
 
 <footer><b>OQY.</b><span>Education ecosystem · Kazakhstan · 2026</span></footer>
+  
+<script>
+function presentationMode(){
+ if(!document.fullscreenElement){
+  document.documentElement.requestFullscreen?.();
+ }else{
+  document.exitFullscreen?.();
+ }
+}
+
+let english=false;
+
+function toggleLang(){
+ english=!english;
+ document.documentElement.lang=english?'en':'ru';
+
+ const translations={
+  'Образование.':'Education.',
+  'Без':'Without',
+  'границ.':'Borders.',
+  'О платформе':'About',
+  'Возможности':'Features',
+  'Экосистема':'Ecosystem',
+  'Развитие':'Roadmap',
+  'Партнёрство':'Partnership',
+  'Образование разделено.':'Education is fragmented.',
+  'Всё образование.':'All of education.',
+  'Создадим будущее':'Let’s build the future',
+  'образования вместе.':'of education together.'
+ };
+
+ document.querySelectorAll('body *').forEach(el=>{
+  if(el.children.length===0 && el.innerText){
+   if(!el.dataset.original)el.dataset.original=el.innerText;
+   const original=el.dataset.original.trim();
+   if(english){
+    if(translations[original])el.innerText=translations[original];
+   }else{
+    el.innerText=el.dataset.original;
+   }
+  }
+ });
+}
+</script>
 </body>
 </html>
